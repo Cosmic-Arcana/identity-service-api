@@ -11,6 +11,9 @@ export class SessionEntity {
     @Column({ name: 'token_hash' })
     tokenHash: string;
 
+    @Column({ name: 'refresh_token' })
+    refreshToken: string; 
+
     @Column({ name: 'expires_at' })
     expiresAt: string; 
     
