@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ConsoleLogger, Logger, ValidationPipe } from '@nestjs/common';
 import { IdentityModule } from './identity.module';
-import identityConfig, { IdentityConfig } from './identity.config';
+import { config } from './common/env/config';
 
 async function bootstrap() {
 
@@ -13,8 +13,7 @@ async function bootstrap() {
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
   );
 
-  const cfg = app.get<IdentityConfig>(identityConfig.KEY);
-  console.log(`identity issuer: ${cfg.issuer}`);
+  Logger.log({ message: 'identity issuer configured', issuer: config.issuer }, 'Bootstrap');
 
   await app.listen(process.env.PORT ?? 3005);
 }

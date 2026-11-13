@@ -1,7 +1,7 @@
 import { NestMiddleware } from "@nestjs/common";
 import type { Request, Response, NextFunction } from 'express';
-import { CORRELATION_REGEX, createCorrelationId, CORRELATION_HEADER } from "./correlation.constants";
-import { CorrelationStorage } from "./correlation.storage";
+import { CORRELATION_REGEX, createCorrelationId, CORRELATION_HEADER } from "../common/correlation/correlation.constants";
+import { CorrelationStorage } from "../common/correlation/correlation.storage";
 
 export class CorrelationMiddleware implements NestMiddleware {
     constructor(

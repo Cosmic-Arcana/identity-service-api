@@ -1,0 +1,55 @@
+import { z } from 'zod';
+
+const url = z.url();
+
+export type JwtAlg = 'RS256' | 'ES256';
+
+const envSchema = z
+  .object({
+    ISSUER_URL: url,
+    JWKS_URI: url,
+    JWT_USER_PRIVATE_KEY: z.string().min(1),
+    JWT_OBO_PRIVATE_KEY: z.string().min(1),
+    AUDIENCE_IDENTITY: url,
+    AUDIENCE_API: url,
+    AUDIENCE_TAROT: url,
+    AUDIENCE_HISTORY: url,
+    AUDIENCE_MCP: url,
+  })
+  .transform((env) => ({
+    issuer: env.ISSUER_URL.replace(/\/$/, ''),
+    jwksUri: env.JWKS_URI,
+    jwtUserPrivateKey: env.JWT_USER_PRIVATE_KEY.replace(/\\n/g, '\n'),
+    jwtOboPrivateKey: env.JWT_OBO_PRIVATE_KEY.replace(/\\n/g, '\n'),
+    audience: {
+      IDENTITY: env.AUDIENCE_IDENTITY,
+      API: env.AUDIENCE_API,
+      TAROT: env.AUDIENCE_TAROT,
+      HISTORY: env.AUDIENCE_HISTORY,
+      MCP: env.AUDIENCE_MCP,
+    },
+  }));
+
+export type Config = z.infer<typeof envSchema>;
+
+// Parsed on first access, not on import: .env is loaded by ConfigModule after imports are evaluated.
+let parsed: Config | undefined;
+const load = (): Config => (parsed ??= envSchema.parse(process.env));
+
+export const config = {
+  get issuer(): Config['issuer'] {
+    return load().issuer;
+  },
+  get jwksUri(): Config['jwksUri'] {
+    return load().jwksUri;
+  },
+  get jwtUserPrivateKey(): Config['jwtUserPrivateKey'] {
+    return load().jwtUserPrivateKey;
+  },
+  get jwtOboPrivateKey(): Config['jwtOboPrivateKey'] {
+    return load().jwtOboPrivateKey;
+  },
+  get audience(): Config['audience'] {
+    return load().audience;
+  },
+};

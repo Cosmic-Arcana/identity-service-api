@@ -9,4 +9,3 @@ export const identityConfig = registerAs('identity', () => ({
 }));
 
 export type IdentityConfig = ConfigType<typeof identityConfig>;
-export default identityConfig;
