@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ConsoleLogger, Logger, ValidationPipe } from '@nestjs/common';
-import { IdentityModule } from './identity.module';
-import { config } from './common/env/config';
+import { IdentityModule } from './identity/identity.module';
+import { config } from './shared/common/env/config';
 
 async function bootstrap() {
 
