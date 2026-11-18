@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common";
 import { DelegableScope, signOboToken } from "@cosmic-arcana/sdk";
-import { DEFAULT_USER_SCOPES } from "src/constants";
-import { config } from "src/common/env/config";
+import { DEFAULT_USER_SCOPES } from "src/identity/constants";
+import { config } from "src/shared/common/env/config";
 import { SignJWT } from "jose";
 import { randomUUID } from "node:crypto";
-import { getOboSigningKey, getUserSigningKey } from "./signing-key";
+import { getOboSigningKey, getUserSigningKey } from "../../infrastructure/cryptography/signing-key";
 
 interface TokenClaims {
   sub: string;
