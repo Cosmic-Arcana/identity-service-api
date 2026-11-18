@@ -1,6 +1,6 @@
 import { createPrivateKey, createPublicKey, type KeyObject } from 'node:crypto';
 import { calculateJwkThumbprint, exportJWK, type JWK } from 'jose';
-import { config, type JwtAlg } from 'src/common/env/config';
+import { config, type JwtAlg } from 'src/shared/common/env/config';
 
 export interface SigningKey<A extends JwtAlg = JwtAlg> {
   kid: string;
