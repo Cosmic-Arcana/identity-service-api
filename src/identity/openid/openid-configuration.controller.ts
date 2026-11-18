@@ -1,8 +1,10 @@
 import { Controller, Get } from '@nestjs/common';
-import { config } from 'src/common/env/config';
-import { OAuthEndpoint } from '../decorators/oauth-endpoint.decorator';
-import { OAuthEndpointRegistry } from '../services/oauth-endpoint.registry';
+import { Public } from '@cosmic-arcana/sdk';
+import { config } from 'src/shared/common/env/config';
+import { OAuthEndpoint } from '../../shared/decorators/oauth-endpoint.decorator';
+import { OAuthEndpointRegistry } from '../oauth/services/oauth-endpoint.registry';
 
+@Public()
 @Controller('.well-known')
 export class OpenIdConfigurationController {
   constructor(private readonly endpoints: OAuthEndpointRegistry) {}
