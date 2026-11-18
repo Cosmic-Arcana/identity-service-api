@@ -1,4 +1,4 @@
-import { UserEntity } from "src/entities/user.entity";
+import { UserEntity } from "src/users/domain/user.entity";
 
 export interface UserRepository {
   findById(id: string): Promise<UserEntity | null>;

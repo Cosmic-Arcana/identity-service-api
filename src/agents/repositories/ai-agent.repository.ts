@@ -1,4 +1,4 @@
-import { AIAgentEntity } from "src/entities/ai-agent-entity";
+import { AIAgentEntity } from "src/agents/domain/ai-agent.entity";
 
 export interface AIAgentRepository {
     save(agent: AIAgentEntity): Promise<AIAgentEntity | null>;
