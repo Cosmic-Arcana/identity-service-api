@@ -13,6 +13,7 @@ const envSchema = z
     AUDIENCE_IDENTITY: url,
     AUDIENCE_API: url,
     AUDIENCE_TAROT: url,
+    AUDIENCE_AI: url,
     AUDIENCE_HISTORY: url,
     AUDIENCE_MCP: url,
   })
@@ -25,6 +26,7 @@ const envSchema = z
       IDENTITY: env.AUDIENCE_IDENTITY,
       API: env.AUDIENCE_API,
       TAROT: env.AUDIENCE_TAROT,
+      AI: env.AUDIENCE_AI,
       HISTORY: env.AUDIENCE_HISTORY,
       MCP: env.AUDIENCE_MCP,
     },
