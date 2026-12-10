@@ -5,7 +5,6 @@ import { IdentityConfig, identityConfig } from './identity.config';
 import { UserEntity } from '../users/domain/user.entity';
 import { SessionEntity } from '../sessions/domain/session.entity';
 import { AIAgentEntity } from '../agents/domain/ai-agent.entity';
-import { CorrelationModule } from '../shared/common/correlation/correlation.module';
 import { DiscoveryModule } from '@nestjs/core';
 import { AUTH_GUARDS, AuthModule } from '@cosmic-arcana/sdk';
 import { createLocalJWKSet } from 'jose';
@@ -14,10 +13,14 @@ import { getPublicJwks } from '../infrastructure/cryptography/signing-key';
 import { JwksController } from './jwks/jwks.controller';
 import { OAuthController } from './oauth/oauth.controller';
 import { AgentsController } from '../agents/agents.controller';
-import { AccountController } from '../users/account.controller';
+import { AccountController } from '../controllers/account.controller';
 import { OpenIdConfigurationController } from './openid/openid-configuration.controller';
 import { OAuthEndpointRegistry } from './oauth/services/oauth-endpoint.registry';
-import { ObservabilityModule } from '../shared/common/observability/observability.module';
+import { JWTSigner } from './services/jwt-signer';
+import { OboTokenExchangeService } from './oauth/services/obo-token-exchange.service';
+import { CreateIdentityTables1790100000000 } from './migrations/1790100000000-create-identity-tables';
+import { IdentityCredentialsService } from '../users/identity-credentials.service';
+import { CorrelationModule } from '../shared/common/correlation/correlation.module';
 
 @Module({
   controllers: [
@@ -27,16 +30,21 @@ import { ObservabilityModule } from '../shared/common/observability/observabilit
     AgentsController,
     AccountController,
   ],
-  providers: [OAuthEndpointRegistry, ...AUTH_GUARDS],
+  providers: [
+    OAuthEndpointRegistry,
+    JWTSigner,
+    OboTokenExchangeService,
+    IdentityCredentialsService,
+    ...AUTH_GUARDS,
+  ],
   imports: [
-    DiscoveryModule,
     CorrelationModule,
-    ObservabilityModule,
+    DiscoveryModule,
     ConfigModule.forRoot({ isGlobal: true, load: [identityConfig] }),
     // Must stay after ConfigModule.forRoot: it loads .env, which `config` reads while this array is evaluated.
     AuthModule.forRoot({
       issuer: config.issuer,
-      audiences: [config.audience.IDENTITY],
+      audiences: [config.audience.API, config.audience.IDENTITY],
       keys: async () => createLocalJWKSet(await getPublicJwks()),
     }),
     TypeOrmModule.forRootAsync({
@@ -48,10 +56,10 @@ import { ObservabilityModule } from '../shared/common/observability/observabilit
         autoLoadEntities: true,
         synchronize: false,
         migrationsRun: true,
-        migrations: ['dist/migrations/*.js'],
+        migrations: [CreateIdentityTables1790100000000],
       }),
     }),
     TypeOrmModule.forFeature([UserEntity, SessionEntity, AIAgentEntity]),
   ],
 })
-export class IdentityModule { }
+export class IdentityModule {}
