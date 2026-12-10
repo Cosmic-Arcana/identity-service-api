@@ -1,4 +1,4 @@
-import { AccountScope, AgentScope, HistoryScope, SpreadScope, type Scope } from '@cosmic-arcana/sdk';
+import { AccountScope, AgentScope, HistoryScope, SpreadScope, type Scope } from '@cosmic-arcana/contracts';
 
 export const DEFAULT_USER_SCOPES = [
   SpreadScope.CREATE,      // spreads:create

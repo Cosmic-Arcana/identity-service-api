@@ -8,7 +8,7 @@ import { getOboSigningKey, getUserSigningKey } from "../../infrastructure/crypto
 
 interface TokenClaims {
   sub: string;
-  aud: string;
+  aud: string | string[];
   ttlSec: number;
   payload: Record<string, unknown>;
 }
@@ -63,9 +63,14 @@ export class JWTSigner {
 
     private userClaims(userId: string): TokenClaims {
         return {
-            aud: config.audience.API,
+            aud: [
+                config.audience.API,
+                config.audience.TAROT,
+                config.audience.AI,
+                config.audience.HISTORY,
+            ],
             sub: userId,
-            ttlSec: 60,
+            ttlSec: config.accessTokenTtl,
             payload: {
                 scope: DEFAULT_USER_SCOPES.join(' ')
             }

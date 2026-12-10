@@ -1,20 +1,34 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
 import { Public } from '@cosmic-arcana/sdk';
 import { OAuthEndpoint } from '../../shared/decorators/oauth-endpoint.decorator';
+import { OboTokenExchangeService } from './services/obo-token-exchange.service';
+import { IdentityCredentialsService } from '../../../users/identity-credentials.service';
+import { REFRESH_TOKEN_GRANT } from '@cosmic-arcana/sdk';
 
 @Public()
 @Controller()
 export class OAuthController {
-  @Get('authorize')
-  @OAuthEndpoint('authorization_endpoint')
-  authorize() {}
+  constructor(
+    private readonly oboTokenExchange: OboTokenExchangeService,
+    private readonly credentials: IdentityCredentialsService,
+  ) {}
 
-  // Switches on grant_type: authorization_code, refresh_token (user), client_credentials (agent).
   @Post('oauth2/token')
   @OAuthEndpoint('token_endpoint')
-  token() {}
+  token(@Body() body: unknown) {
+    if (
+      typeof body === 'object' &&
+      body !== null &&
+      (body as Record<string, unknown>).grant_type === REFRESH_TOKEN_GRANT
+    ) {
+      return this.credentials.refresh(body);
+    }
+    return this.oboTokenExchange.exchange(body);
+  }
 
   @Post('oauth2/revoke')
   @OAuthEndpoint('revocation_endpoint')
-  revoke() {}
+  revoke(@Body() body: unknown) {
+    return this.credentials.revoke(body).then(() => ({}));
+  }
 }

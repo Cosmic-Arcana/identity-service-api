@@ -4,7 +4,7 @@ import { DiscoveryService, MetadataScanner, Reflector } from '@nestjs/core';
 import { OAuthEndpoint, type OAuthEndpointField } from '../../../shared/decorators/oauth-endpoint.decorator';
 import { config } from 'src/shared/common/env/config';
 
-const REQUIRED: OAuthEndpointField[] = ['authorization_endpoint', 'token_endpoint', 'jwks_uri'];
+const REQUIRED: OAuthEndpointField[] = ['token_endpoint', 'jwks_uri'];
 
 @Injectable()
 export class OAuthEndpointRegistry implements OnModuleInit {
