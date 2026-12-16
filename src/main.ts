@@ -1,20 +1,16 @@
+import { ConsoleLogger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { ConsoleLogger, Logger, ValidationPipe } from '@nestjs/common';
-import { IdentityModule } from './identity.module';
-import { config } from './common/env/config';
+import { IdentityModule } from './identity/identity.module.js';
 
-async function bootstrap() {
-
-  const app = await NestFactory.create(IdentityModule, {
-    logger: new ConsoleLogger({ json: true, timestamp: true })
-  });
-
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create(IdentityModule, { bufferLogs: true });
+  app.useLogger(new ConsoleLogger({ json: true, timestamp: true }));
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
   );
-
-  Logger.log({ message: 'identity issuer configured', issuer: config.issuer }, 'Bootstrap');
-
-  await app.listen(process.env.PORT ?? 3005);
+  app.enableShutdownHooks();
+  const port = Number(process.env.HTTP_PORT ?? process.env.PORT ?? 3006);
+  await app.listen(port);
 }
+
 void bootstrap();
