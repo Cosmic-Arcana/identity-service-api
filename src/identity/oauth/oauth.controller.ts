@@ -1,8 +1,8 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { Public } from '@cosmic-arcana/sdk';
-import { OAuthEndpoint } from '../../shared/decorators/oauth-endpoint.decorator';
-import { OboTokenExchangeService } from './services/obo-token-exchange.service';
-import { IdentityCredentialsService } from '../../../users/identity-credentials.service';
+import { OAuthEndpoint } from '../../shared/decorators/oauth-endpoint.decorator.js';
+import { OboTokenExchangeService } from './services/obo-token-exchange.service.js';
+import { IdentityCredentialsService } from '../../users/identity-credentials.service.js';
 import { REFRESH_TOKEN_GRANT } from '@cosmic-arcana/sdk';
 
 @Public()

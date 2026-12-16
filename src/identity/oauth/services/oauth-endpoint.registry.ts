@@ -1,8 +1,11 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { PATH_METADATA } from '@nestjs/common/constants';
 import { DiscoveryService, MetadataScanner, Reflector } from '@nestjs/core';
-import { OAuthEndpoint, type OAuthEndpointField } from '../../../shared/decorators/oauth-endpoint.decorator';
-import { config } from 'src/shared/common/env/config';
+import {
+  OAuthEndpoint,
+  type OAuthEndpointField,
+} from '../../../shared/decorators/oauth-endpoint.decorator.js';
+import { config } from '../../../shared/common/env/config.js';
 
 const REQUIRED: OAuthEndpointField[] = ['token_endpoint', 'jwks_uri'];
 
@@ -14,14 +17,18 @@ export class OAuthEndpointRegistry implements OnModuleInit {
     private readonly discovery: DiscoveryService,
     private readonly scanner: MetadataScanner,
     private readonly reflector: Reflector,
-  ) { }
+  ) {}
 
   onModuleInit(): void {
     for (const wrapper of this.discovery.getControllers()) {
-      const { instance, metatype } = wrapper;
+      const instance: unknown = wrapper.instance;
+      const metatype = wrapper.metatype;
       if (!instance || !metatype) continue;
 
-      const prototype = Object.getPrototypeOf(instance);
+      const prototype = Object.getPrototypeOf(instance) as Record<
+        string,
+        (...args: never[]) => unknown
+      >;
       const base = this.path(this.reflector.get(PATH_METADATA, metatype));
 
       for (const name of this.scanner.getAllMethodNames(prototype)) {
