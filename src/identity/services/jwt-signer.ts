@@ -9,6 +9,8 @@ import {
   getUserSigningKey,
 } from '../../infrastructure/cryptography/signing-key.js';
 
+export const AGENT_TOKEN_TTL_SECONDS = 15;
+
 interface TokenClaims {
   sub: string;
   aud: string | string[];
@@ -79,7 +81,7 @@ export class JWTSigner {
   private agentClaims(agentId: string): TokenClaims {
     return {
       sub: agentId,
-      ttlSec: 15,
+      ttlSec: AGENT_TOKEN_TTL_SECONDS,
       aud: config.audience.IDENTITY,
       payload: {
         client_id: agentId,
