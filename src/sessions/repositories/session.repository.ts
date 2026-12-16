@@ -1,4 +1,4 @@
-import { SessionEntity } from "src/sessions/domain/session.entity";
+import { SessionEntity } from '../domain/session.entity.js';
 
 export interface SessionRepository {
   getById(id: string): Promise<SessionEntity | null>;

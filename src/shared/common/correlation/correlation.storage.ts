@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { getCorrelationId, runWithCorrelationId } from '@cosmic-arcana/sdk';
-import { CORRELATION_REGEX } from './correlation.constants';
+import { CORRELATION_REGEX } from './correlation.constants.js';
 
 export class InvalidCorrelationIdError extends Error {
   constructor() {

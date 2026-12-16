@@ -8,11 +8,11 @@ import { InjectRepository } from '@nestjs/typeorm';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes } from 'node:crypto';
 import { IsNull, MoreThan, Repository } from 'typeorm';
-import { UserEntity } from './domain/user.entity';
-import { SessionEntity } from '../sessions/domain/session.entity';
-import { JWTSigner } from '../identity/services/jwt-signer';
-import { DEFAULT_USER_SCOPES } from '../identity/constants';
-import { config } from '../shared/common/env/config';
+import { UserEntity } from './domain/user.entity.js';
+import { SessionEntity } from '../sessions/domain/session.entity.js';
+import { JWTSigner } from '../identity/services/jwt-signer.js';
+import { DEFAULT_USER_SCOPES } from '../identity/constants.js';
+import { config } from '../shared/common/env/config.js';
 
 export interface TokenPair {
   access_token: string;

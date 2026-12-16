@@ -1,3 +1,1 @@
-export class SessionCommandsSegregation {
-    
-}
+export class SessionCommandsSegregation {}

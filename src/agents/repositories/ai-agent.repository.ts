@@ -1,9 +1,9 @@
-import { AIAgentEntity } from "src/agents/domain/ai-agent.entity";
+import { AIAgentEntity } from '../domain/ai-agent.entity.js';
 
 export interface AIAgentRepository {
-    save(agent: AIAgentEntity): Promise<AIAgentEntity | null>;
-    findByClientId(id: string): Promise<AIAgentEntity | null>;
-    findByOwner(ownerId: string): Promise<AIAgentEntity[] | null>;
-    grantScopes(scopes: string[]): Promise<void>;
-    revoke(id: string): Promise<void>;
+  save(agent: AIAgentEntity): Promise<AIAgentEntity | null>;
+  findByClientId(id: string): Promise<AIAgentEntity | null>;
+  findByOwner(ownerId: string): Promise<AIAgentEntity[] | null>;
+  grantScopes(scopes: string[]): Promise<void>;
+  revoke(id: string): Promise<void>;
 }

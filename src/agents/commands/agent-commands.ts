@@ -1,4 +1,1 @@
-
-export class AIAgentCommandsSegregation {
-    
-}
+export class AIAgentCommandsSegregation {}

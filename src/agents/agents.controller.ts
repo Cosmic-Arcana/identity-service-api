@@ -10,23 +10,20 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import {
-  AgentScope,
-  CurrentUser,
-  DELEGABLE_SCOPES,
-  RequireScopes,
-} from '@cosmic-arcana/sdk';
+import { AgentScope, CurrentUser, DELEGABLE_SCOPES, RequireScopes } from '@cosmic-arcana/sdk';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as argon2 from 'argon2';
 import { randomBytes } from 'node:crypto';
 import { Repository } from 'typeorm';
-import { AIAgentEntity } from './domain/ai-agent.entity';
+import { AIAgentEntity } from './domain/ai-agent.entity.js';
 
 @Controller('agents')
 export class AgentsController {
   private readonly delegableScopes = new Set<string>(DELEGABLE_SCOPES);
 
-  constructor(@InjectRepository(AIAgentEntity) private readonly agents: Repository<AIAgentEntity>) {}
+  constructor(
+    @InjectRepository(AIAgentEntity) private readonly agents: Repository<AIAgentEntity>,
+  ) {}
 
   @Post()
   @RequireScopes([AgentScope.CREATE])
@@ -64,7 +61,10 @@ export class AgentsController {
   @Get()
   @RequireScopes([AgentScope.READ])
   async list(@CurrentUser() userId: string) {
-    const agents = await this.agents.find({ where: { ownerId: userId }, order: { createdAt: 'DESC' } });
+    const agents = await this.agents.find({
+      where: { ownerId: userId },
+      order: { createdAt: 'DESC' },
+    });
     return agents.map(({ id, name, requestedScopes, grantedScopes, revokedAt, createdAt }) => ({
       id,
       name,

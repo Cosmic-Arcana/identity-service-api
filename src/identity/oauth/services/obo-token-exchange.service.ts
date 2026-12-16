@@ -10,10 +10,10 @@ import * as argon2 from 'argon2';
 import { createPublicKey } from 'node:crypto';
 import { jwtVerify } from 'jose';
 import { Repository } from 'typeorm';
-import { AIAgentEntity } from '../../../agents/domain/ai-agent.entity';
-import { config } from '../../../shared/common/env/config';
-import { getUserSigningKey } from '../../../infrastructure/cryptography/signing-key';
-import { JWTSigner } from '../../services/jwt-signer';
+import { AIAgentEntity } from '../../../agents/domain/ai-agent.entity.js';
+import { config } from '../../../shared/common/env/config.js';
+import { getUserSigningKey } from '../../../infrastructure/cryptography/signing-key.js';
+import { JWTSigner } from '../../services/jwt-signer.js';
 
 export interface OboTokenExchangeResult {
   access_token: string;
@@ -34,7 +34,11 @@ export class OboTokenExchangeService {
   async exchange(input: unknown): Promise<OboTokenExchangeResult> {
     const request = this.parseRequest(input);
     const agent = await this.agents.findOne({ where: { id: request.clientId } });
-    if (!agent || agent.revokedAt || !(await this.matchesSecret(request.clientSecret, agent.clientSecretHash))) {
+    if (
+      !agent ||
+      agent.revokedAt ||
+      !(await this.matchesSecret(request.clientSecret, agent.clientSecretHash))
+    ) {
       throw new UnauthorizedException('invalid client credentials');
     }
 
@@ -53,9 +57,7 @@ export class OboTokenExchangeService {
       requestedScopes.length === 0 ||
       requestedScopes.some(
         (scope) =>
-          !allowed.has(scope) ||
-          !subjectScopes.has(scope) ||
-          !agent.grantedScopes.includes(scope),
+          !allowed.has(scope) || !subjectScopes.has(scope) || !agent.grantedScopes.includes(scope),
       )
     ) {
       throw new UnauthorizedException('requested scopes are not delegated');
@@ -93,9 +95,12 @@ export class OboTokenExchangeService {
     if (
       body.grant_type !== OBO_TOKEN_EXCHANGE_GRANT ||
       body.subject_token_type !== OBO_SUBJECT_TOKEN_TYPE ||
-      ![config.audience.TAROT, config.audience.AI, config.audience.HISTORY, config.audience.MCP].includes(
-        body.audience as string,
-      ) ||
+      ![
+        config.audience.TAROT,
+        config.audience.AI,
+        config.audience.HISTORY,
+        config.audience.MCP,
+      ].includes(body.audience as string) ||
       typeof body.client_id !== 'string' ||
       typeof body.client_secret !== 'string' ||
       typeof body.subject_token !== 'string' ||
@@ -108,7 +113,7 @@ export class OboTokenExchangeService {
       clientSecret: body.client_secret,
       subjectToken: body.subject_token,
       audience: body.audience as string,
-      scope: body.scope as string | undefined,
+      scope: body.scope,
     };
   }
 
@@ -120,7 +125,9 @@ export class OboTokenExchangeService {
     }
   }
 
-  private async verifySubjectToken(token: string): Promise<{ sub: string; scope?: string; act?: unknown }> {
+  private async verifySubjectToken(
+    token: string,
+  ): Promise<{ sub: string; scope?: string; act?: unknown }> {
     try {
       const key = await getUserSigningKey();
       const { payload } = await jwtVerify(token, createPublicKey(key.privateKey), {

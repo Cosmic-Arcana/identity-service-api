@@ -1,6 +1,6 @@
 import { ConsoleLogger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { IdentityModule } from './identity/identity.module';
+import { IdentityModule } from './identity/identity.module.js';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(IdentityModule, { bufferLogs: true });

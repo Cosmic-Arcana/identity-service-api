@@ -1,6 +1,6 @@
 import { Global, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { CorrelationStorage } from './correlation.storage';
-import { CorrelationMiddleware } from './correlation.middleware';
+import { CorrelationStorage } from './correlation.storage.js';
+import { CorrelationMiddleware } from './correlation.middleware.js';
 
 @Global()
 @Module({

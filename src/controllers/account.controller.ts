@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Post } from '@nestjs/common';
 import { AccountScope, CurrentUser, Public, RequireScopes } from '@cosmic-arcana/sdk';
-import { IdentityCredentialsService } from '../users/identity-credentials.service';
+import { IdentityCredentialsService } from '../users/identity-credentials.service.js';
 
 @Controller('account')
 export class AccountController {
