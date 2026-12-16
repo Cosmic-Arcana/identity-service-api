@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@cosmic-arcana/contracts": "github:Cosmic-Arcana/cosmic-arcana-contracts#semver:^0.1.2",
-    "@cosmic-arcana/sdk": "github:Cosmic-Arcana/cosmic-arcana-sdk#semver:^0.1.4",
+    "@cosmic-arcana/sdk": "github:Cosmic-Arcana/cosmic-arcana-sdk#semver:^0.1.5",
     "@nestjs/common": "^12.5.1",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.5.1",
