@@ -18,6 +18,7 @@ import { OpenIdConfigurationController } from './openid/openid-configuration.con
 import { OAuthEndpointRegistry } from './oauth/services/oauth-endpoint.registry.js';
 import { JWTSigner } from './services/jwt-signer.js';
 import { OboTokenExchangeService } from './oauth/services/obo-token-exchange.service.js';
+import { AgentAuthenticator } from './oauth/services/agent-authenticator.service.js';
 import { CreateIdentityTables1790100000000 } from './migrations/1790100000000-create-identity-tables.js';
 import { IdentityCredentialsService } from '../users/identity-credentials.service.js';
 import { CorrelationModule } from '../shared/common/correlation/correlation.module.js';
@@ -34,6 +35,7 @@ import { CorrelationModule } from '../shared/common/correlation/correlation.modu
     OAuthEndpointRegistry,
     JWTSigner,
     OboTokenExchangeService,
+    AgentAuthenticator,
     IdentityCredentialsService,
     ...AUTH_GUARDS,
   ],
